@@ -45,20 +45,20 @@ from keras.models import Sequential
 model = Sequential()
 
 # First LSTM layer
-model.add(LSTM(units=50, activation='relu', return_sequences=True,
+model.add(LSTM(units=50, activation='tanh', return_sequences=True,
                input_shape=(x.shape[1], 1)))
 model.add(Dropout(0.2))
 
 # Second LSTM layer
-model.add(LSTM(units=60, activation='relu', return_sequences=True))
+model.add(LSTM(units=60, activation='tanh', return_sequences=True))
 model.add(Dropout(0.3))
 
 # Third LSTM layer
-model.add(LSTM(units=80, activation='relu', return_sequences=True))
+model.add(LSTM(units=80, activation='tanh', return_sequences=True))
 model.add(Dropout(0.4))
 
 # Fourth LSTM layer
-model.add(LSTM(units=120, activation='relu'))
+model.add(LSTM(units=120, activation='tanh'))
 model.add(Dropout(0.5))
 
 # Dense output layer
